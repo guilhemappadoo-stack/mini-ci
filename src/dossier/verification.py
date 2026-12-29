@@ -10,7 +10,7 @@ def pieces_manquantes(type_dossier: str, pieces: set[str]) -> list[str]:
     """Renvoie les pieces absentes, triees par ordre alphabetique."""
     if type_dossier not in PIECES_REQUISES:
         raise ValueError(f"Type de dossier inconnu : {type_dossier}")
-    return sorted(PIECES_REQUISES[type_dossier] - pieces)
+    return sorted(PIECES_REQUISES[type_dossier] & pieces)
 
 
 def est_complet(type_dossier: str, pieces: set[str]) -> bool:
